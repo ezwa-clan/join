@@ -106,6 +106,7 @@ const STEPS = [
   { id: 'name',  sec: 'info', type: 'text', q: 'وش اسمك؟', ph: 'الاسم الكامل', req: true },
   { id: 'age',   sec: 'info', type: 'text', q: 'كم عمرك؟', ph: 'مثال: 22', num: true, req: true },
   { id: 'city',  sec: 'info', type: 'text', q: 'وين ساكن؟', ph: 'المدينة', req: true },
+  { id: 'phone', sec: 'info', type: 'text', q: 'رقم جوالك (واتساب)', ph: '05xxxxxxxx', tel: true, req: true, hint: 'عشان نتواصل معك بعد ما نراجع طلبك. ما يشوفه إلا إدارة طلق.' },
   { id: 'ref',   sec: 'info', type: 'text', q: 'مين عرّفك على طلق؟', ph: 'اسم الشخص أو وين سمعت عنا', hint: 'إذا محد عرّفك، اكتب كيف وصلت لنا.' },
 
   { id: 'why',   sec: 'q', type: 'long', q: 'ليش تبي تنضم لطلق؟', ph: 'خذ راحتك…', req: true, min: 20 },
@@ -125,6 +126,8 @@ const STEPS = [
 ];
 const OATH = 'أتعهد إني أكون سندٌ لأهل طلق، وفزعةٌ لكل محتاج. أحترم الكبير وأقدّر الصغير، وكلمتي إذا انقالت ما ترجع.';
 const KEY = 'talq_apply_draft';
+// قاعدة بيانات طلق (Firebase) — الطلبات تنحفظ هنا وتطلع في لوحة الأدمن فقط
+const FB = { projectId: 'talq-clan', apiKey: 'AIzaSyCRS3_EVCJeWyMD4fnjJKPZ1IROP0AJbf8' };
 
 // ───────────────────────────────────────────────────────────
 const $ = s => document.querySelector(s);
@@ -140,6 +143,7 @@ function valid(s, v) {
   if (s.type === 'choice') return v != null;
   v = (v || '').trim(); if (!v) return false;
   if (s.num) return /^[0-9٠-٩]{1,3}$/.test(v);
+  if (s.tel) return /^[+0-9٠-٩\s-]{8,16}$/.test(v);
   return !s.min || v.length >= s.min;
 }
 
@@ -153,7 +157,7 @@ function render() {
   $('#meta').innerHTML = `<span><b>${SECTIONS[s.sec]}</b> · ${AR(k)} من ${AR(secSteps.length)}</span><span>${AR(i + 1)} / ${AR(STEPS.length)}</span>`;
 
   let body = '';
-  if (s.type === 'text') body = `<div class="field"><input class="in" id="inp" ${s.num ? 'inputmode="numeric"' : ''} placeholder="${esc(s.ph || '')}" value="${esc(val || '')}" autocomplete="off"></div>`;
+  if (s.type === 'text') body = `<div class="field"><input class="in" id="inp" ${s.num ? 'inputmode="numeric"' : ''}${s.tel ? 'inputmode="tel" dir="ltr" style="text-align:right"' : ''} placeholder="${esc(s.ph || '')}" value="${esc(val || '')}" autocomplete="off"></div>`;
   if (s.type === 'long') body = `<div class="field"><textarea class="in" id="inp" placeholder="${esc(s.ph || '')}">${esc(val || '')}</textarea>${s.min ? `<div class="count" id="cnt"></div>` : ''}</div>`;
   if (s.type === 'choice') body = `<div class="opts">${s.opts.map((o, n) => `<button class="opt ${val === n ? 'on' : ''}" data-n="${n}"><i>${'أبجد'[n] || n + 1}</i>${esc(o)}</button>`).join('')}</div>`;
   if (s.type === 'oath') body = `<div class="oath">${OATH}</div><label class="check"><input type="checkbox" id="inp" ${val ? 'checked' : ''}> أتعهد بهذا</label>`;
@@ -216,7 +220,7 @@ function intro(v) {
   $('#reset') && ($('#reset').onclick = reset);
 }
 const firstMissing = () => { const k = STEPS.findIndex(s => !valid(s, st.a[s.id])); return k < 0 ? STEPS.length - 1 : k; };
-function reset() { if (!confirm('تمسح إجاباتك وتبدأ من جديد؟')) return; st = { i: -1, a: {} }; save(); render(); }
+function reset() { if (!st.ref && !confirm('تمسح إجاباتك وتبدأ من جديد؟')) return; st = { i: -1, a: {} }; save(); render(); }
 
 function answerText(s) { const v = st.a[s.id]; if (s.type === 'choice') return v != null ? s.opts[v] : '—'; if (s.type === 'oath') return v ? 'تعهّد ✓' : '—'; return (v || '').trim() || '—'; }
 function asText() {
@@ -227,25 +231,44 @@ function asText() {
   return out + `\n✓ تعهّد بعهد طلق`;
 }
 
-function done(v) {
-  $('#meta').innerHTML = '';
+async function send() {
+  const answers = {};
+  STEPS.forEach(s => { if (s.type !== 'oath') answers[s.id] = { stringValue: answerText(s).slice(0, 3000) }; });
+  const body = { fields: {
+    name: { stringValue: (st.a.name || '').trim().slice(0, 100) },
+    phone: { stringValue: (st.a.phone || '').trim().slice(0, 20) },
+    sent: { timestampValue: new Date().toISOString() },
+    status: { stringValue: 'new' },
+    answers: { mapValue: { fields: answers } },
+    text: { stringValue: asText().slice(0, 19000) }
+  } };
+  const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/applications?key=${FB.apiKey}`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error(res.status);
+  return (await res.json()).name;
+}
+
+async function done(v) {
+  $('#meta').innerHTML = ''; $('#bar').style.width = '100%';
   const first = (st.a.name || '').trim().split(/\s+/)[0] || '';
-  v.innerHTML = `<div class="step">
-    <div class="done-ic">✓</div>
-    <h1>تم يا <span class="g">${esc(first)}</span></h1>
-    <p class="lead">طلبك جاهز. أرسله لإدارة طلق بالواتساب أو انسخه، وبنتواصل معك بعد ما نراجعه.</p>
-    <div class="acts">
-      <button class="btn btn--gold" id="wa">أرسل بالواتساب</button>
-      <button class="btn btn--g" id="copy">نسخ الطلب</button>
-      <button class="btn btn--g" id="edit">تعديل</button>
-    </div>
-    <div class="sum">${STEPS.filter(s => s.type !== 'oath').map(s => `<div><small>${esc(s.q)}</small><p>${esc(answerText(s))}</p></div>`).join('')}</div>
-    <div class="acts"><button class="btn btn--g" id="reset">تقديم جديد</button></div></div>`;
-  $('#bar').style.width = '100%';
-  $('#wa').onclick = () => open('https://wa.me/?text=' + encodeURIComponent(asText()), '_blank', 'noopener');
-  $('#copy').onclick = () => navigator.clipboard.writeText(asText()).then(() => toast('تم نسخ الطلب ✓'), () => toast('ما قدرنا ننسخ'));
-  $('#edit').onclick = () => { st.i = 0; save(); render(); };
-  $('#reset').onclick = reset;
+  const paint = state => {
+    v.innerHTML = `<div class="step">
+      <div class="done-ic">${state === 'ok' ? '✓' : state === 'err' ? '!' : '…'}</div>
+      <h1>${state === 'ok' ? `وصل طلبك يا <span class="g">${esc(first)}</span>` : state === 'err' ? 'ما وصل الطلب' : 'جاري الإرسال…'}</h1>
+      <p class="lead">${state === 'ok' ? 'إدارة طلق بتراجع طلبك، وبنتواصل معك على رقمك. الله يوفقك.' : state === 'err' ? 'صار خلل في الاتصال. تأكد من النت وجرّب مرة ثانية.' : 'لحظات…'}</p>
+      ${state === 'err' ? '<div class="acts"><button class="btn btn--gold" id="retry">إعادة الإرسال</button><button class="btn btn--g" id="edit">تعديل</button></div>' : ''}
+      ${state === 'ok' ? `<div class="sum">${STEPS.filter(s => s.type !== 'oath').map(s => `<div><small>${esc(s.q)}</small><p>${esc(answerText(s))}</p></div>`).join('')}</div>
+        <div class="acts"><button class="btn btn--g" id="reset">تقديم جديد</button></div>` : ''}</div>`;
+    $('#retry') && ($('#retry').onclick = trySend);
+    $('#edit') && ($('#edit').onclick = () => { st.i = 0; save(); render(); });
+    $('#reset') && ($('#reset').onclick = reset);
+  };
+  async function trySend() {
+    paint('wait');
+    try { st.ref = await send(); save(); paint('ok'); } catch { paint('err'); }
+  }
+  if (st.ref) return paint('ok');
+  trySend();
 }
 
 render();
