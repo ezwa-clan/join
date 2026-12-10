@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التقديم على طلق | TALQ</title>
+<meta name="description" content="قدّم على طلق: أسئلة ومقابلة قصيرة.">
+<meta property="og:title" content="التقديم على طلق">
+<meta property="og:description" content="أسئلة ومقابلة قصيرة. خذ وقتك وجاوب بصدق.">
+<link rel="icon" href="emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--s:#111114;--s2:#18181c;--b:rgba(255,255,255,.08);--b2:rgba(255,255,255,.16);--t:#f4f4f5;--m:#a1a1aa;--d:#71717a;
+  --a:#d9b56c;--ah:#f5dfa8;--grad:linear-gradient(135deg,#f8e7bd 0%,#d9b56c 45%,#b48a43 100%);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Readex Pro','Inter',system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(217,181,108,.10),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(217,181,108,.06),transparent 60%)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.shell{min-height:100%;display:flex;flex-direction:column;max-width:680px;margin:0 auto;padding:22px 20px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand img{width:32px;height:32px;border-radius:9px}
+.top a.back{font-size:14px;color:var(--m)}
+.top a.back:hover{color:var(--t)}
+.prog{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin:22px 0 0;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--grad);border-radius:4px;transition:width .5s var(--ease)}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--d);margin-top:10px;min-height:20px}
+.meta b{color:var(--a);font-weight:500}
+main{flex:1;display:flex;align-items:center;padding:28px 0}
+.step{width:100%;animation:in .5s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;color:var(--a);font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+h1{font-size:clamp(34px,7vw,52px);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(23px,4.5vw,30px);font-weight:600;line-height:1.35}
+.lead{color:var(--m);font-size:17px;margin-top:14px;max-width:540px}
+.hint{color:var(--d);font-size:14px;margin-top:8px}
+.pts{display:grid;gap:10px;margin:26px 0 30px}
+.pt{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--b);border-radius:16px;background:var(--s)}
+.pt span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(217,181,108,.12);color:var(--ah);font-size:15px;flex:none}
+.pt b{display:block;font-weight:600}
+.pt small{color:var(--m);font-size:14px}
+.field{margin-top:24px}
+.field label{display:block;font-size:14px;color:var(--m);margin-bottom:8px}
+.in{width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--b2);background:var(--s);outline:none;font-size:17px;transition:border-color .2s,box-shadow .2s}
+.in:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(217,181,108,.12)}
+textarea.in{min-height:150px;resize:vertical;line-height:1.8}
+.count{font-size:12px;color:var(--d);text-align:left;margin-top:6px;font-family:'Inter',sans-serif}
+.opts{display:grid;gap:10px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;text-align:right;padding:16px 18px;border-radius:14px;border:1px solid var(--b);background:var(--s);transition:all .2s;font-size:16px}
+.opt:hover{border-color:var(--b2);background:var(--s2)}
+.opt i{width:26px;height:26px;border-radius:8px;border:1px solid var(--b2);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--d);flex:none;font-family:'Inter',sans-serif}
+.opt.on{border-color:var(--a);background:rgba(217,181,108,.08)}
+.opt.on i{background:var(--a);border-color:var(--a);color:#111}
+.oath{margin-top:24px;padding:22px;border-radius:18px;border:1px solid rgba(217,181,108,.25);background:rgba(217,181,108,.05);font-size:17px;line-height:2;color:var(--ah)}
+.check{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:16px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--a)}
+.nav{display:flex;gap:10px;align-items:center;padding-top:8px}
+.btn{height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn--p{background:var(--t);color:#09090b}
+.btn--p:disabled{opacity:.35;cursor:not-allowed}
+.btn--g{border:1px solid var(--b2)}
+.btn--g:hover{background:rgba(255,255,255,.04)}
+.btn--gold{background:var(--grad);color:#1a1206}
+.sp{flex:1}
+.kbd{font-size:12px;color:var(--d)}
+.sum{margin-top:24px;border:1px solid var(--b);border-radius:18px;background:var(--s);overflow:hidden}
+.sum div{padding:14px 18px;border-bottom:1px solid var(--b)}
+.sum div:last-child{border:0}
+.sum small{display:block;color:var(--d);font-size:13px}
+.sum p{white-space:pre-wrap}
+.done-ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--grad);color:#1a1206;font-size:30px;margin-bottom:20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:12px 20px;border-radius:999px;background:#fff;color:#09090b;font-weight:500;transition:all .3s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;font-size:12px;color:var(--d)}
+@media (max-width:520px){.nav .kbd{display:none}.btn{padding:0 20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><img src="emblem.svg" alt="">طلق</div>
+    <span class="back">التقديم</span>
+  </header>
+  <div class="prog" id="prog" hidden><i id="bar"></i></div>
+  <div class="meta" id="meta"></div>
+  <main><div id="view" style="width:100%"></div></main>
+  <footer>طلق · TALQ — طلقةٌ إذا انطلقت ما ترجع</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ───────────────────────────────────────────────────────────
+//  أسئلة التقديم — عدّل أو أضف من هنا
+//  type: text | long | choice
+// ───────────────────────────────────────────────────────────
+const SECTIONS = { info: 'معلوماتك', q: 'أسئلة التقديم', iv: 'المقابلة', end: 'العهد' };
+const STEPS = [
+  { id: 'name',  sec: 'info', type: 'text', q: 'وش اسمك؟', ph: 'الاسم الكامل', req: true },
+  { id: 'age',   sec: 'info', type: 'text', q: 'كم عمرك؟', ph: 'مثال: 22', num: true, req: true },
+  { id: 'city',  sec: 'info', type: 'text', q: 'وين ساكن؟', ph: 'المدينة', req: true },
+  { id: 'ref',   sec: 'info', type: 'text', q: 'مين عرّفك على طلق؟', ph: 'اسم الشخص أو وين سمعت عنا', hint: 'إذا محد عرّفك، اكتب كيف وصلت لنا.' },
+
+  { id: 'why',   sec: 'q', type: 'long', q: 'ليش تبي تنضم لطلق؟', ph: 'خذ راحتك…', req: true, min: 20 },
+  { id: 'give',  sec: 'q', type: 'long', q: 'وش بتقدّم لطلق؟', hint: 'وقتك، خبرتك، مهارة عندك، علاقاتك… أي شي تضيفه.', ph: 'اكتب اللي تقدر عليه فعلاً', req: true, min: 20 },
+  { id: 'know',  sec: 'q', type: 'long', q: 'وش تعرف عن طلق؟', ph: 'اللي سمعته أو شفته', req: true },
+  { id: 'skill', sec: 'q', type: 'text', q: 'وش أقوى شي فيك؟', ph: 'بكلمة أو جملة' },
+  { id: 'time',  sec: 'q', type: 'choice', q: 'كم تقدر تعطي طلق من وقتك بالأسبوع؟', opts: ['أقل من ساعتين', 'من ٢ إلى ٥ ساعات', 'أكثر من ٥ ساعات', 'حسب الحاجة، إذا انطلبت ألبّي'], req: true },
+
+  { id: 'iv1', sec: 'iv', type: 'choice', q: 'آخر الليل، شفت سيارة متعطلة على الطريق وصاحبها لحاله. وش تسوي؟', opts: ['أوقف وأشوف وش يحتاج', 'أتصل بأحد يساعده وأكمل', 'أكمل طريقي، يمكن ما يحتاج', 'يعتمد على الموقف'], req: true },
+  { id: 'iv2', sec: 'iv', type: 'choice', q: 'واحد من أعضاء طلق صار في مشكلة وطلب فزعتك وأنت مشغول. وش تسوي؟', opts: ['أترك اللي بيدي وأروح له', 'أكلمه وأشوف وش يقدر ينتظر', 'أعتذر وأقول له بعدين', 'أرسل له أحد بدالي'], req: true },
+  { id: 'iv3', sec: 'iv', type: 'choice', q: 'في مجلس، انقال كلام غلط عن طلق. وش موقفك؟', opts: ['أوضّح الصورة بهدوء واحترام', 'أرد بقوة وأدافع', 'أسكت وأبلّغ الإدارة', 'ما يعنيني'], req: true },
+  { id: 'iv4', sec: 'iv', type: 'long', q: 'احكِ لنا عن موقف فزعت فيه لأحد.', ph: 'وش صار؟ ووش سويت؟', req: true, min: 15 },
+  { id: 'iv5', sec: 'iv', type: 'long', q: 'لو صرت عضو، وش أول شي تبي تسويه مع طلق؟', ph: 'فكرة، مبادرة، أو هدف', req: true },
+  { id: 'iv6', sec: 'iv', type: 'text', q: 'وصف نفسك بثلاث كلمات.', ph: 'مثال: صادق، فزّاع، صبور', req: true },
+
+  { id: 'oath', sec: 'end', type: 'oath', q: 'العهد', req: true }
+];
+const OATH = 'أتعهد إني أكون سندٌ لأهل طلق، وفزعةٌ لكل محتاج. أحترم الكبير وأقدّر الصغير، وكلمتي إذا انقالت ما ترجع.';
+const KEY = 'talq_apply_draft';
+
+// ───────────────────────────────────────────────────────────
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+let st = JSON.parse(localStorage.getItem(KEY) || '{"i":-1,"a":{}}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); };
+
+function valid(s, v) {
+  if (s.type === 'oath') return v === true;
+  if (!s.req) return true;
+  if (s.type === 'choice') return v != null;
+  v = (v || '').trim(); if (!v) return false;
+  if (s.num) return /^[0-9٠-٩]{1,3}$/.test(v);
+  return !s.min || v.length >= s.min;
+}
+
+function render() {
+  const v = $('#view'), i = st.i;
+  $('#prog').hidden = i < 0 || i >= STEPS.length;
+  if (i < 0) return intro(v);
+  if (i >= STEPS.length) return done(v);
+  const s = STEPS[i], val = st.a[s.id], secSteps = STEPS.filter(x => x.sec === s.sec), k = secSteps.indexOf(s) + 1;
+  $('#bar').style.width = (i / STEPS.length * 100) + '%';
+  $('#meta').innerHTML = `<span><b>${SECTIONS[s.sec]}</b> · ${AR(k)} من ${AR(secSteps.length)}</span><span>${AR(i + 1)} / ${AR(STEPS.length)}</span>`;
+
+  let body = '';
+  if (s.type === 'text') body = `<div class="field"><input class="in" id="inp" ${s.num ? 'inputmode="numeric"' : ''} placeholder="${esc(s.ph || '')}" value="${esc(val || '')}" autocomplete="off"></div>`;
+  if (s.type === 'long') body = `<div class="field"><textarea class="in" id="inp" placeholder="${esc(s.ph || '')}">${esc(val || '')}</textarea>${s.min ? `<div class="count" id="cnt"></div>` : ''}</div>`;
+  if (s.type === 'choice') body = `<div class="opts">${s.opts.map((o, n) => `<button class="opt ${val === n ? 'on' : ''}" data-n="${n}"><i>${'أبجد'[n] || n + 1}</i>${esc(o)}</button>`).join('')}</div>`;
+  if (s.type === 'oath') body = `<div class="oath">${OATH}</div><label class="check"><input type="checkbox" id="inp" ${val ? 'checked' : ''}> أتعهد بهذا</label>`;
+
+  v.innerHTML = `<div class="step">
+      <div class="kicker">${SECTIONS[s.sec]}${s.req ? '' : ' · اختياري'}</div>
+      <h2>${esc(s.q)}</h2>${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ''}
+      ${body}
+      <div class="nav" style="margin-top:28px">
+        <button class="btn btn--p" id="next">${i === STEPS.length - 1 ? 'إرسال الطلب' : 'التالي'}</button>
+        <button class="btn btn--g" id="prev">رجوع</button>
+        <span class="sp"></span>${s.type !== 'long' && s.type !== 'choice' ? '<span class="kbd">اضغط Enter ↵</span>' : ''}
+      </div></div>`;
+
+  const inp = $('#inp'), next = $('#next');
+  const sync = () => { next.disabled = !valid(s, st.a[s.id]); if ($('#cnt')) { const n = (st.a[s.id] || '').trim().length; $('#cnt').textContent = n < s.min ? `${AR(s.min - n)} حرف ونمشي` : '✓'; } };
+  if (s.type === 'text' || s.type === 'long') {
+    inp.oninput = () => { st.a[s.id] = inp.value; save(); sync(); };
+    inp.focus({ preventScroll: true }); inp.setSelectionRange?.(inp.value.length, inp.value.length);
+    if (s.type === 'text') inp.onkeydown = e => { if (e.key === 'Enter' && !next.disabled) go(1); };
+  }
+  if (s.type === 'choice') document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    st.a[s.id] = +b.dataset.n; save();
+    document.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === b)); sync();
+    setTimeout(() => go(1), 260);
+  });
+  if (s.type === 'oath') inp.onchange = () => { st.a[s.id] = inp.checked; save(); sync(); };
+  next.onclick = () => go(1);
+  $('#prev').onclick = () => go(-1);
+  sync();
+}
+
+function go(d) {
+  const s = STEPS[st.i];
+  if (d > 0 && s && !valid(s, st.a[s.id])) return;
+  st.i = Math.max(-1, Math.min(STEPS.length, st.i + d));
+  if (st.i === STEPS.length) st.sent = st.sent || new Date().toISOString();
+  save(); render(); scrollTo({ top: 0 });
+}
+
+function intro(v) {
+  $('#meta').innerHTML = '';
+  const started = Object.keys(st.a).length;
+  v.innerHTML = `<div class="step">
+    <div class="kicker">باب التقديم مفتوح</div>
+    <h1>انضم إلى <span class="g">طلق</span></h1>
+    <p class="lead">طلق مو اسم، طلق أخوّة. نفزع لبعض، ونوقف مع المحتاج، وكلمتنا إذا انقالت ما ترجع. إذا تشوف نفسك منّا، جاوب بصدق.</p>
+    <div class="pts">
+      <div class="pt"><span>١</span><div><b>معلوماتك</b><small>أسئلة سريعة عنك.</small></div></div>
+      <div class="pt"><span>٢</span><div><b>أسئلة التقديم</b><small>ليش طلق، ووش بتقدّم.</small></div></div>
+      <div class="pt"><span>٣</span><div><b>المقابلة</b><small>مواقف قصيرة تبيّن معدنك.</small></div></div>
+      <div class="pt"><span>٤</span><div><b>العهد</b><small>وبعدها ترسل طلبك.</small></div></div>
+    </div>
+    <div class="nav">
+      <button class="btn btn--gold" id="start">${started ? 'كمّل طلبك' : 'ابدأ التقديم'}</button>
+      ${started ? '<button class="btn btn--g" id="reset">ابدأ من جديد</button>' : ''}
+      <span class="sp"></span><span class="kbd">حوالي ٥ دقايق</span>
+    </div></div>`;
+  $('#start').onclick = () => { st.i = started ? Math.min(firstMissing(), STEPS.length - 1) : 0; save(); render(); };
+  $('#reset') && ($('#reset').onclick = reset);
+}
+const firstMissing = () => { const k = STEPS.findIndex(s => !valid(s, st.a[s.id])); return k < 0 ? STEPS.length - 1 : k; };
+function reset() { if (!confirm('تمسح إجاباتك وتبدأ من جديد؟')) return; st = { i: -1, a: {} }; save(); render(); }
+
+function answerText(s) { const v = st.a[s.id]; if (s.type === 'choice') return v != null ? s.opts[v] : '—'; if (s.type === 'oath') return v ? 'تعهّد ✓' : '—'; return (v || '').trim() || '—'; }
+function asText() {
+  const d = new Intl.DateTimeFormat('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(st.sent || Date.now()));
+  let out = `📋 طلب انضمام إلى طلق\n${d}\n`;
+  let sec = '';
+  STEPS.forEach(s => { if (s.sec !== sec) { sec = s.sec; out += `\n— ${SECTIONS[sec]} —\n`; } if (s.type !== 'oath') out += `• ${s.q}\n${answerText(s)}\n`; });
+  return out + `\n✓ تعهّد بعهد طلق`;
+}
+
+function done(v) {
+  $('#meta').innerHTML = '';
+  const first = (st.a.name || '').trim().split(/\s+/)[0] || '';
+  v.innerHTML = `<div class="step">
+    <div class="done-ic">✓</div>
+    <h1>تم يا <span class="g">${esc(first)}</span></h1>
+    <p class="lead">طلبك جاهز. أرسله لإدارة طلق بالواتساب أو انسخه، وبنتواصل معك بعد ما نراجعه.</p>
+    <div class="acts">
+      <button class="btn btn--gold" id="wa">أرسل بالواتساب</button>
+      <button class="btn btn--g" id="copy">نسخ الطلب</button>
+      <button class="btn btn--g" id="edit">تعديل</button>
+    </div>
+    <div class="sum">${STEPS.filter(s => s.type !== 'oath').map(s => `<div><small>${esc(s.q)}</small><p>${esc(answerText(s))}</p></div>`).join('')}</div>
+    <div class="acts"><button class="btn btn--g" id="reset">تقديم جديد</button></div></div>`;
+  $('#bar').style.width = '100%';
+  $('#wa').onclick = () => open('https://wa.me/?text=' + encodeURIComponent(asText()), '_blank', 'noopener');
+  $('#copy').onclick = () => navigator.clipboard.writeText(asText()).then(() => toast('تم نسخ الطلب ✓'), () => toast('ما قدرنا ننسخ'));
+  $('#edit').onclick = () => { st.i = 0; save(); render(); };
+  $('#reset').onclick = reset;
+}
+
+render();
+</script>
+</body>
+</html>
